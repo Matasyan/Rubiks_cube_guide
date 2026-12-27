@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rubik's cube guide</title>
+<meta name="claude:search" content="Step-by-step guides to solving the 3x3 Rubik's cube, 2x2, 4x4, Pyraminx and Megaminx, in English and Spanish. Readers choose a puzzle, and for the 3x3 a beginner or a faster CFOP method, then open one step at a time with 3D puzzles they can play, pause and step through, plus arrows, a practice puzzle and a full worked solve. Warm orange and berry design; also known as a cube tutorial, layer-by-layer method or guía del cubo de Rubik.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn to solve the 3×3, 2×2, 4×4, Pyraminx and Megaminx step by step, with 3D animations and arrows.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" id="skip" href="#view">Skip to the guide</a>
+<header class="top">
+  <a class="brand" href="#3x3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#3f0d25"/><g><rect x="3" y="3" width="8" height="8" rx="2" fill="#ffd31a"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#ff7a14"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#d3202f"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#fbf7f0"/></g></svg><span id="brand">Rubik’s cube guide</span></a>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español">ES</button></div>
+  <nav class="puzzles" id="puzzles"></nav>
+</header>
+<main id="main">
+  <nav class="method" id="method" hidden></nav>
+  <div id="hero"></div>
+  <div class="shell">
+    <nav class="parts scroll" id="parts"></nav>
+    <div id="view" tabindex="-1"></div>
+  </div>
+</main>
+<footer class="band"><div class="in"><p id="foot"></p></div></footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/cube-core.js"></script>
+<script src="js/cube-view.js"></script>
+<script src="js/move-icons.js"></script>
+<script src="js/ui-text.js"></script>
+<script src="js/player.js"></script>
+<script src="js/guide-3x3.js"></script>
+<script src="js/guide-3x3.es.js"></script>
+<script src="js/full-solve.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

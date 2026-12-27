@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8">
+<script src="../vendor/three.min.js"></script><script src="../js/cube-core.js"></script><script src="../js/cube-view.js"></script><script src="../js/poly-core.js"></script><script src="../js/poly-view.js"></script><script src="../js/move-icons.js"></script><script src="../js/guide-3x3.js"></script><script src="../js/guide-cfop.js"></script><script src="../js/guide-2x2.js"></script><script src="../js/guide-4x4.js"></script><script src="../js/guide-pyraminx.js"></script><script src="../js/guide-megaminx.js"></script><script src="../js/full-solve.js"></script>
+<script>
+/* Draws every still and GIF frame. tools/render-media.js calls these functions. */
+const cv = document.createElement("canvas"), x = cv.getContext("2d"), SUN = "#ffb648";
+const url = (c, type, q) => c.toDataURL(type, q).split(",")[1];
+// id: the guide. start: turns done before the picture. The rest is as in CubeView.render.
+function still(id, o, px = 480) {
+  const G = CubeGuides[id], core = CubeView.coreOf(G);
+  cv.width = cv.height = px;
+  x.drawImage(CubeView.render({ colors: G.colors, cube: core.apply(core.solved(), o.start || ""), show: o.show, view: o.view, move: o.move, arrow: !!o.move, px: px * 2 }), 0, 0, px, px);
+  return url(cv, "image/webp", 0.9);
+}
+function gif(id, move, t, arrow, view) {
+  const G = CubeGuides[id];
+  cv.width = cv.height = 320; x.fillStyle = SUN; x.fillRect(0, 0, 320, 320);
+  x.drawImage(CubeView.render({ colors: G.colors, cube: CubeView.coreOf(G).solved(), move, t: CubeView.ease(t), arrow, view, px: 640 }), 0, 0, 320, 320);
+  return url(cv, "image/png");
+}
+</script>
