@@ -16,6 +16,7 @@ Every part has its own address, such as `#3x3-daisy`, `#3x3-fast-pairs` or `#meg
 - `js/cube-core.js`, `js/cube-view.js`: logic and 3D drawing for cubes of any size.
 - `js/poly-core.js`, `js/poly-view.js`: the same for the Pyraminx and Megaminx.
 - `css/site.css`: the look.
+- `favicon.svg`: the logo as the browser tab icon. `favicon.ico` and `apple-touch-icon.png` are copies for older browsers and phone home screens.
 
 ## Tools (need Node)
 - `tools/follow-guide.js`, `tools/follow-fast.js`: solve random scrambles using only what the 3×3 guides teach. Run after changing a sequence.
