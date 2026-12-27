@@ -89,7 +89,7 @@
           <div><h3>${W.tryTitle}</h3><p>${W.tryText}</p><div class="pad" id="pad">${GUIDES[here.id].pad.map(m => `<button type="button" data-m="${m}" aria-label="${m.replace("'", W.prime)}, ${I.words(m)}">${I.icon(m)}<b>${I.pretty(m)}</b></button>`).join("")}</div>
           <p class="go"><button type="button" class="btn small" id="undo">${W.undo}</button><button type="button" class="btn small ghost" id="reset">${W.reset}</button></p><p class="log" id="log" aria-live="polite"></p></div></section>` : ""}${nextBar("turns")}`;
       if (!ok) return;
-      let done = []; const pad = new P.Player({ canvas: $("try-cube"), core, colors: g.colors, start: "", moves: "", speed: 1.6 });
+      let done = []; const pad = new P.Player({ canvas: $("try-cube"), core, colors: g.colors, start: "", moves: "", speed: 3.6 });
       const tell = () => { $("log").textContent = done.length ? done.slice(-14).map(I.pretty).join("  ") : W.none; $("undo").disabled = !done.length; };
       const go = (m, from) => { pad.load(from, m); pad.next(); tell(); };
       $("pad").onclick = e => { const b = e.target.closest("button"); if (b) { const from = done.join(" "); done.push(b.dataset.m); go(b.dataset.m, from); } };

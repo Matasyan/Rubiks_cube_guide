@@ -1,7 +1,8 @@
 /* An on-page animation: play, pause, step, speed, tap any move, drag to look around. */
 (function (root) {
   const V = root.CubeView, I = root.MoveIcons, calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const TURN = 620, HOLD = 420, live = new Set(), seen = new Map();
+  // Milliseconds for one turn, and the pause before the next. Slow enough to copy on a real puzzle.
+  const TURN = 1400, HOLD = 950, live = new Set(), seen = new Map();
   const io = new IntersectionObserver(es => es.forEach(e => { const p = seen.get(e.target); p.visible = e.isIntersecting; if (p.visible) { p.dirty = true; wake(); } else if (!p.o.loop) p.pause(); }), { rootMargin: "80px" });
   let raf = 0, last = 0;
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
@@ -109,7 +110,7 @@
       onEnd: () => {
         if (k + 1 >= o.clips.length) return;
         face(true);
-        gap = setTimeout(() => { gap = 0; if (p.visible) { pick(k + 1); p.play(); } else face(false); }, 1100);
+        gap = setTimeout(() => { gap = 0; if (p.visible) { pick(k + 1); p.play(); } else face(false); }, 2000);
       } });
     el.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
@@ -122,7 +123,7 @@
       } else if (a === "next") { if (atEnd && !last) pick(k + 1); else { p.next(); if (waiting) face(false); } }
       else if (a === "prev") { if (p.pos === 0 && k) { pick(k - 1); p.go(p.end); } else p.prev(); if (waiting) face(false); }
       else if (a === "again") { p.go(0); face(false); }
-      else if (a === "slow") { const on = p.speed === 1; p.speed = on ? 0.45 : 1; b.setAttribute("aria-pressed", on); if (waiting) face(false); }
+      else if (a === "slow") { const on = p.speed === 1; p.speed = on ? 0.6 : 1; b.setAttribute("aria-pressed", on); if (waiting) face(false); }
     });
     return { pick, player: p };
   }
